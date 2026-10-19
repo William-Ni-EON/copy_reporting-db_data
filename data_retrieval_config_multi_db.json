@@ -1,0 +1,60 @@
+{
+  "export_directory": "/Users/williamni/Downloads",
+  "databases": [
+    {
+      "name": "lifepoint",
+      "host": "modeloutputs.cxjhb7xvknxc.us-west-2.rds.amazonaws.com",
+      "port": 5432,
+      "database": "lpnt-db",
+      "user": "eon",
+      "password": "DDwA0AyDHK2G80KnJTvR"
+    },
+    {
+      "name": "baptist",
+      "host": "modeloutputs.cxjhb7xvknxc.us-west-2.rds.amazonaws.com",
+      "port": 5432,
+      "database": "baptist-db",
+      "user": "eon",
+      "password": "DDwA0AyDHK2G80KnJTvR"
+    },
+    {
+      "name": "uchealth",
+      "host": "modeloutputs.cxjhb7xvknxc.us-west-2.rds.amazonaws.com",
+      "port": 5432,
+      "database": "universityofcoloradohealth-db",
+      "user": "eon",
+      "password": "DDwA0AyDHK2G80KnJTvR"
+    }
+  ],
+  "timeframe": {
+    "start_date": "2026-02-01",
+    "end_date": "2026-03-31"
+  },
+  "tables": [
+    {
+      "schema": "public",
+      "table": "lung_screen_extractor",
+      "date_column": "timeStamp",
+      "additional_filters": "",
+      "description": "Messages joined with lung_screen_extractor",
+      "join_config": {
+        "base_table": "messages",
+        "join_tables": [
+          {
+            "table": "lung_screen_extractor",
+            "alias": "lcs",
+            "join_condition": "m.\"messageId\" = lcs.\"messageId\""
+          }
+        ]
+      }
+    }
+  ],
+  "output_settings": {
+    "generate_by_month": true
+  },
+  "s3": {
+    "enabled": true,
+    "bucket": "eon-snowflake-source",
+    "prefix": "reporting-db/"
+  }
+}
